@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>December Handover</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f3f6f8; --panel:#ffffff; --panel2:#eaf1f6; --line:#cfdde7; --line2:#aec6d6;
+  --fg:#0d2432; --fg2:#3d5a6c; --fg3:#6c8698;
+  --deep:#0b4f7a; --pool:#0f7fb5; --cyan:#13a3bd; --lane:#d4452c; --rope:#e3a008;
+  --go:#1a7f4b; --gobg:#dff3e7; --hold:#9a6b00; --holdbg:#fcf0d4; --stop:#a8321d; --stopbg:#fbe3de;
+  --code:#f4f7f9; --shadow:0 1px 2px rgba(13,36,50,.06),0 6px 20px rgba(13,36,50,.06);
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1620; --panel:#102331; --panel2:#152f41; --line:#214154; --line2:#2f5a73;
+  --fg:#e6f0f6; --fg2:#a9c4d4; --fg3:#7595a9;
+  --deep:#6fc3ee; --pool:#45b4e0; --cyan:#4fd3e6; --lane:#ff8a72; --rope:#f1be4a;
+  --go:#58d191; --gobg:#11331f; --hold:#edc157; --holdbg:#352a0d; --stop:#ff8e75; --stopbg:#381812;
+  --code:#0c1c27; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0a1620; --panel:#102331; --panel2:#152f41; --line:#214154; --line2:#2f5a73;
+  --fg:#e6f0f6; --fg2:#a9c4d4; --fg3:#7595a9;
+  --deep:#6fc3ee; --pool:#45b4e0; --cyan:#4fd3e6; --lane:#ff8a72; --rope:#f1be4a;
+  --go:#58d191; --gobg:#11331f; --hold:#edc157; --holdbg:#352a0d; --stop:#ff8e75; --stopbg:#381812;
+  --code:#0c1c27; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
+  color-scheme:dark;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.6;margin:0;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:"Familjen Grotesk","Public Sans",ui-sans-serif,system-ui,sans-serif;text-wrap:balance;margin:0;line-height:1.18;letter-spacing:-.012em}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:linear-gradient(170deg,var(--panel2),var(--panel));border-bottom:1px solid var(--line)}
+.topin{padding-block:26px 20px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pool);margin:0 0 9px}
+h1{font-size:clamp(27px,5.4vw,40px);font-weight:700}
+.sub{color:var(--fg2);margin:10px 0 0;max-width:62ch;font-size:15px}
+.lanes{display:flex;gap:3px;margin-top:18px}
+.lanes i{height:5px;flex:1;border-radius:3px;display:block}
+.note{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:11px 13px;font-size:12.5px;color:var(--fg2)}
+.note b{color:var(--fg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.tabrow{display:flex;gap:2px;overflow-x:auto;padding-block:9px;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:0 0 auto;background:none;border:1px solid transparent;color:var(--fg2);font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.tabrow button:hover{background:var(--panel2);color:var(--fg)}
+.tabrow button[aria-selected="true"]{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+.tabrow button span{font-family:var(--mono);font-size:10.5px;opacity:.6;margin-right:6px}
+main{padding-block:26px 56px}
+section>h2{font-size:clamp(20px,3.4vw,26px);font-weight:700;margin-bottom:7px}
+.lede{color:var(--fg2);max-width:66ch;margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px 18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g25{grid-template-columns:5fr 7fr}}
+h3.ch{font-size:15px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+h3.ch em{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--fg3);letter-spacing:.08em;text-transform:uppercase}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2.5px 7px;border-radius:5px;border:1px solid}
+.t-go{color:var(--go);background:var(--gobg);border-color:var(--go)}
+.t-hold{color:var(--hold);background:var(--holdbg);border-color:var(--hold)}
+.t-stop{color:var(--stop);background:var(--stopbg);border-color:var(--stop)}
+.t-n{color:var(--fg2);background:var(--panel2);border-color:var(--line2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mono{font-family:var(--mono);font-size:12.5px}
+code{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:13px 14px;overflow-x:auto;margin:0}
+ul.tick{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.tick li{padding-left:21px;position:relative;font-size:14px;color:var(--fg2)}
+ul.tick li::before{content:"";position:absolute;left:3px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--pool)}
+ul.tick li b{color:var(--fg)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.pick button{background:var(--panel2);border:1px solid var(--line2);color:var(--fg2);font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:7px;cursor:pointer;min-width:0}
+.pick button:hover{border-color:var(--pool);color:var(--fg)}
+.pick button[aria-pressed="true"]{background:var(--pool);border-color:var(--pool);color:#fff}
+:root[data-theme="dark"] .pick button[aria-pressed="true"],
+.tabrow button[aria-selected="true"]{color:#06161f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pick button[aria-pressed="true"]{color:#06161f}}
+.out{border:1px solid var(--line2);border-radius:10px;background:var(--panel2);padding:14px 15px}
+.out h4{font-size:15px;font-weight:700;margin:0 0 4px}
+.kv{display:grid;gap:7px;margin-top:11px}
+.kv div{display:grid;grid-template-columns:118px 1fr;gap:10px;font-size:13.5px;align-items:start}
+.kv dt,.kv b.k{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);padding-top:3px}
+.mat{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px;table-layout:fixed}
+.mat th{padding:5px 4px;white-space:normal;border:none}
+.mat td{padding:8px 5px;text-align:center;border-radius:6px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;line-height:1.3}
+.cell-ok{background:var(--gobg);border-color:var(--go)!important;color:var(--go)}
+.cell-no{background:var(--stopbg);border-color:var(--stop)!important;color:var(--stop)}
+.cell-warn{background:var(--holdbg);border-color:var(--hold)!important;color:var(--hold)}
+.sev{display:grid;gap:9px}
+.sev>button{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;font:inherit;color:var(--fg)}
+.sev>button:hover{border-color:var(--pool)}
+.sev>button[aria-pressed="true"]{border-color:var(--pool);background:var(--panel2);box-shadow:inset 3px 0 0 var(--pool)}
+.sev .n{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--pool);width:34px;text-align:center}
+.sev .ttl{font-weight:600;font-size:14px}
+.sev .dsc{font-size:12.5px;color:var(--fg3);line-height:1.45}
+.q{border-left:3px solid var(--rope);padding:2px 0 2px 13px;margin:0 0 13px;color:var(--fg2);font-style:italic}
+.q b{color:var(--fg);font-style:normal}
+.stat{display:grid;gap:3px}
+.stat b{font-family:"Familjen Grotesk",sans-serif;font-size:clamp(22px,4vw,28px);font-weight:700;color:var(--deep);line-height:1}
+.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.rail{display:grid;gap:10px}
+.rail>div{display:grid;grid-template-columns:76px 1fr;gap:13px;align-items:start}
+.rail .wk{font-family:var(--mono);font-size:11px;color:var(--pool);font-weight:700;border-right:2px solid var(--line2);padding-right:11px;padding-top:2px}
+footer{border-top:1px solid var(--line);color:var(--fg3);font-size:12.5px;padding-block:20px 34px}
+.ft{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+.src{font-size:12px;color:var(--fg3);margin-top:11px;line-height:1.5}
+.src b{color:var(--fg2)}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <p class="kicker">Olympus Swim &middot; platform handover</p>
+  <h1>Taking the platform over in December</h1>
+  <p class="sub">A transfer plan for an Angular, Node and Supabase club platform that already holds club payments and children's data. Written for the handover window before the Swim England membership year turns over on 1 January.</p>
+  <div class="lanes"><i style="background:var(--lane)"></i><i style="background:var(--rope)"></i><i style="background:var(--go)"></i><i style="background:var(--pool)"></i><i style="background:var(--deep)"></i><i style="background:var(--cyan)"></i></div>
+  <div class="note"><b>Nothing here is live data.</b> I have not seen the repository or the Supabase project. Every number is a stated plan figure or a worked example, and every platform behaviour is sourced from vendor documentation, listed on the last tab. Hours are shown, fees are in the email.</div>
+</div></header>
+
+<nav class="tabs"><div class="wrap"><div class="tabrow" role="tablist">
+  <button role="tab" id="t-reg" aria-controls="p-reg" aria-selected="true"><span>01</span>Register</button>
+  <button role="tab" id="t-key" aria-controls="p-key" aria-selected="false"><span>02</span>Keys</button>
+  <button role="tab" id="t-bak" aria-controls="p-bak" aria-selected="false"><span>03</span>Restore</button>
+  <button role="tab" id="t-ten" aria-controls="p-ten" aria-selected="false"><span>04</span>Tenancy</button>
+  <button role="tab" id="t-dep" aria-controls="p-dep" aria-selected="false"><span>05</span>Patching</button>
+  <button role="tab" id="t-gdpr" aria-controls="p-gdpr" aria-selected="false"><span>06</span>Children</button>
+  <button role="tab" id="t-ans" aria-controls="p-ans" aria-selected="false"><span>07</span>Your 4 questions</button>
+  <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false"><span>08</span>Plan</button>
+</div></div></nav>
+
+<main class="wrap">
+
+<section id="p-reg" role="tabpanel" aria-labelledby="t-reg">
+  <h2>What actually moves, and in what order</h2>
+  <p class="lede">Your point 1 lists the repository, Supabase across three environments, Cloudflare, the domain and monitoring. Each one moves by a different mechanism, and three of them have a lock or a wait that bites if you run them in the wrong week. Pick a row to see the mechanism and the trap.</p>
+  <div class="grid g25">
+    <div class="card">
+      <h3 class="ch">Transfer register <em>12 items</em></h3>
+      <div class="pick" id="regpick" style="flex-direction:column;align-items:stretch"></div>
+    </div>
+    <div class="card">
+      <div class="out" id="regout"></div>
+      <div class="src" id="regsrc"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-key" role="tabpanel" aria-labelledby="t-key" hidden>
+  <h2>Every key and password rotated, one at a time</h2>
+  <p class="lede">Your words, and the right instinct. The problem is that these eleven credentials do not behave the same way. Some roll with an overlap window and are safe on any Tuesday. One cannot be rotated at all any more, and changing it signs out every logged-in parent, coach and swimmer across every club at the same moment. Pick a credential.</p>
+  <div class="card">
+    <div class="pick" id="keypick"></div>
+    <div class="out" id="keyout"></div>
+    <div class="src" id="keysrc"></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="stat"><b id="k-safe">0</b><span>roll with overlap</span></div><p style="font-size:13px;color:var(--fg2);margin:9px 0 0">Old and new both valid for a window. Deploy, verify, retire the old one. No user impact.</p></div>
+    <div class="card"><div class="stat"><b id="k-win">0</b><span>need a deploy window</span></div><p style="font-size:13px;color:var(--fg2);margin:9px 0 0">Instantaneous cutover. Config and code have to go out together, so these are scheduled.</p></div>
+    <div class="card"><div class="stat"><b id="k-user">0</b><span>sign users out</span></div><p style="font-size:13px;color:var(--fg2);margin:9px 0 0">Everyone logs in again. Acceptable on a quiet December evening, not in renewal season.</p></div>
+  </div>
+</section>
+
+<section id="p-bak" role="tabpanel" aria-labelledby="t-bak" hidden>
+  <h2>The first test should be a restore</h2>
+  <p class="lede">Your point 4 makes shipping a small change the first test. I would do that too, in week four. But a release only proves the pipeline. A restore proves the backup, and the backup is the thing standing between you and a very bad conversation with forty club treasurers.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3 class="ch">What a Supabase backup is <em>and is not</em></h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Thing</th><th>In the daily backup</th><th>Where it has to come from</th></tr></thead>
+        <tbody>
+          <tr><td>Postgres schema and rows</td><td><span class="tag t-go">yes</span></td><td>Daily backup or <code>pg_dump</code></td></tr>
+          <tr><td>Objects in Storage</td><td><span class="tag t-stop">no</span></td><td>Separate copy of the bucket</td></tr>
+          <tr><td>Custom role passwords</td><td><span class="tag t-stop">no</span></td><td>Reset by hand after a restore</td></tr>
+          <tr><td>Auth config and providers</td><td><span class="tag t-hold">partial</span></td><td>Written down in the runbook</td></tr>
+          <tr><td>Edge Function source</td><td><span class="tag t-stop">no</span></td><td>The git repository</td></tr>
+          <tr><td>Project settings and secrets</td><td><span class="tag t-stop">no</span></td><td>Your password manager</td></tr>
+          <tr><td>Cloudflare rules and DNS</td><td><span class="tag t-stop">no</span></td><td>Zone export, kept in the repo</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src"><b>Source.</b> Supabase backups documentation: daily backups on Pro, Team and Enterprise with 7, 14 and 30 days of retention; <i>Database backups do not include objects you store via the Storage API</i>; daily backups do not store passwords for custom roles. Physical backups cannot be downloaded directly, so a downloadable copy means a logical dump taken with the CLI or <code>pg_dump</code>.</p>
+    </div>
+    <div class="card">
+      <h3 class="ch">The December restore drill <em>half a day</em></h3>
+      <ul class="tick">
+        <li><b>Take the independent copy.</b> <code>pg_dump</code> of production, plus a mirror of the Storage bucket, plus a Cloudflare zone export, held off Supabase and off Cloudflare.</li>
+        <li><b>Restore into a scratch project.</b> Not UAT. A fresh project that gets deleted afterwards, so nothing of yours is at risk.</li>
+        <li><b>Count rows against production.</b> Members, guardians, bookings, payments, calendar links. A dump that silently truncates is the failure mode nobody catches.</li>
+        <li><b>Log in as a club admin.</b> Reset the custom role passwords, point a local build at it and open a club. This is where missing auth config shows up.</li>
+        <li><b>Open a file from Storage.</b> It will be missing. That is the point of the drill.</li>
+        <li><b>Write down the recovery time.</b> You now have a number to put in front of a club asking what happens if this breaks.</li>
+      </ul>
+      <p class="src"><b>Why before anything moves.</b> Your point 1 already says independent backup before any migration. The drill turns that line into evidence, and it is the only step here that is cheaper to do twice than to skip once.</p>
+    </div>
+  </div>
+</section>
+
+<section id="p-ten" role="tabpanel" aria-labelledby="t-ten" hidden>
+  <h2>In a shared schema, RLS is the wall</h2>
+  <p class="lede">Shared-schema multi-tenancy means Tiverton and Bromley sit in the same <code>members</code> table, separated by a policy. If the Angular app talks to Supabase directly, that policy is the only thing between them. The matrix below is what a passing test suite looks like. Pick a connection and read the column.</p>
+  <div class="card">
+    <div class="pick" id="rolepick"></div>
+    <div class="out" id="roleout" style="margin-bottom:14px"></div>
+    <div class="scroll"><table class="mat" id="rlsmat"></table></div>
+    <p class="src" style="margin-top:12px"><b>Reading the matrix.</b> <code>rows</code> means the query returned this club's rows. <code>0 rows</code> means the policy filtered everything out, which is a pass. <code>denied</code> means a missing grant blocked the statement before the policy ran, which is a different outcome and has to be asserted separately. A test that only checks for an error cannot tell the two apart, and that is the usual reason an isolation suite passes while the hole is still open.</p>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3 class="ch">The three traps <em>worth testing for</em></h3>
+      <ul class="tick">
+        <li><b>service_role bypasses RLS.</b> Any test run with the secret key proves nothing about your policies. Neither does a query in the Supabase SQL editor.</li>
+        <li><b>New tables default to open.</b> A migration that adds a table without <code>ENABLE ROW LEVEL SECURITY</code> is a cross-club leak that ships quietly. This is a CI check, not a code review habit.</li>
+        <li><b>Views and functions can launder a policy.</b> A <code>SECURITY DEFINER</code> function runs as its owner. Anything reachable from the client needs its own test.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="ch">What I would add in week four <em>runs in CI</em></h3>
+      <pre>begin;
+select plan(6);
+
+-- two clubs, one table, one wall
+select tests.create_supabase_user('coach_tiverton');
+select tests.create_supabase_user('coach_bromley');
+select tests.authenticate_as('coach_tiverton');
+
+select is_empty(
+  $$ select id from public.members
+     where club_id = tests.club('bromley') $$,
+  'Tiverton coach sees no Bromley members');
+
+select throws_ok(
+  $$ update public.members set last_name = 'x'
+     where club_id = tests.club('bromley') $$,
+  '42501', NULL,
+  'Tiverton coach cannot write Bromley rows');
+
+select results_eq(
+  $$ select count(*) from public.members $$,
+  $$ select count(*) from public.members
+     where club_id = tests.club('tiverton') $$,
+  'unqualified select is club scoped');
+
+select * from finish();
+rollback;</pre>
+      <p class="src">Written against the pgTAP helpers that ship with Supabase CLI testing. Six assertions per sensitive table, run on every pull request. Worked example, not production code.</p>
+    </div>
+  </div>
+</section>
+
+<section id="p-dep" role="tabpanel" aria-labelledby="t-dep" hidden>
+  <h2>Dependency updates have dates attached</h2>
+  <p class="lede">Point 2 puts security patching and dependency updates on the retainer. Those are not open-ended. Angular ships a major every six months and supports each one for 24 months, so two of those windows close inside the first year of this engagement. Knowing which one you are on changes the January plan.</p>
+  <div class="card">
+    <h3 class="ch">Angular support clock <em>from angular.dev</em></h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Version</th><th>Status</th><th>Released</th><th>Active ends</th><th>LTS ends</th><th>What it means here</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">^20.0.0</td><td><span class="tag t-stop">LTS</span></td><td>2025-05-28</td><td>2025-11-19</td><td><b>2026-11-28</b></td><td>Security patches stop four weeks from now. If the platform is here, the January roadmap opens with an upgrade, not a feature.</td></tr>
+        <tr><td class="mono">^21.0.0</td><td><span class="tag t-hold">LTS</span></td><td>2025-11-19</td><td>2026-06-03</td><td>2027-06</td><td>Comfortable. Plan the move to 22 for spring, out of renewal season.</td></tr>
+        <tr><td class="mono">^22.0.0</td><td><span class="tag t-go">Active</span></td><td>2026-06-03</td><td>2027-06</td><td>2028-06</td><td>Current. Note the Node floor below before assuming the jump is free.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src"><b>The Node catch.</b> Angular 22 accepts Node <code>^22.22.3 || ^24.15.0 || ^26.0.0</code>. Node 20 went end of life on 30 April 2026, so a platform still on Node 20 has to move the runtime before it can move the framework, and that is a hosting change as well as a package change. Angular 20 and 21 both still accept Node 20, which is exactly why a codebase drifts into this corner without anyone noticing.</p>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3 class="ch">Monthly patching routine <em>inside the 20 hours</em></h3>
+      <ul class="tick">
+        <li><b>Week 1.</b> Dependency report and advisory review. Patch and minor bumps go out as one release with the regression pass.</li>
+        <li><b>Week 2.</b> Supabase platform notices, Postgres version, Stripe API version pinning. Resend and Sentry SDK bumps.</li>
+        <li><b>Week 3.</b> Majors get an estimate, never a surprise commit. Angular majors are a scoped piece of work with their own number.</li>
+        <li><b>Week 4.</b> Monthly report to you. What shipped, what is queued, what is approaching a date.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="ch">What I do not patch quietly <em>agreed in advance</em></h3>
+      <ul class="tick">
+        <li><b>Stripe API version.</b> Pinned. Moving it changes webhook payloads and is its own release with its own test pass.</li>
+        <li><b>Postgres major upgrades.</b> Scheduled with you, run on UAT first, never in January or February.</li>
+        <li><b>Anything touching auth.</b> Session length, token expiry, providers. These sign people out, so they go in a window.</li>
+        <li><b>Angular majors.</b> Estimated and priced before the branch is cut, as your brief asks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p-gdpr" role="tabpanel" aria-labelledby="t-gdpr" hidden>
+  <h2>Children's data, and who else can see it</h2>
+  <p class="lede">You wrote that security and UK GDPR are part of the job, not an extra. The practical shape of that is a data map and a sub-processor list. You are the controller. I am a processor. Every vendor in the stack is a sub-processor you have to name, and two of them can quietly end up holding a child's name if nobody configures them.</p>
+  <div class="card">
+    <h3 class="ch">Where a swimmer's record travels <em>worked example</em></h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Field</th><th>Subject</th><th>Reaches</th><th>Handling</th></tr></thead>
+      <tbody>
+        <tr><td>Name, date of birth, squad</td><td>Child</td><td>Supabase Postgres</td><td><span class="tag t-go">at rest, RLS scoped</span></td></tr>
+        <tr><td>Swim England membership number</td><td>Child</td><td>Supabase Postgres</td><td><span class="tag t-go">at rest, RLS scoped</span></td></tr>
+        <tr><td>Medical and consent flags</td><td>Child</td><td>Supabase Postgres</td><td><span class="tag t-hold">special category, narrow access</span></td></tr>
+        <tr><td>Guardian email and phone</td><td>Adult</td><td>Supabase, Resend</td><td><span class="tag t-go">needed to send</span></td></tr>
+        <tr><td>Card and bank details</td><td>Adult</td><td>Stripe only</td><td><span class="tag t-go">never stored by you</span></td></tr>
+        <tr><td>Session title in a calendar invite</td><td>Child, if named</td><td>Google Calendar</td><td><span class="tag t-hold">use squad, not swimmer</span></td></tr>
+        <tr><td>Error payloads and breadcrumbs</td><td>Child, by accident</td><td>Sentry</td><td><span class="tag t-stop">scrub before it leaves</span></td></tr>
+        <tr><td>Uptime check response bodies</td><td>Child, by accident</td><td>Better Stack</td><td><span class="tag t-stop">check a health route only</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3 class="ch">The Sentry problem <em>and the fix</em></h3>
+      <p style="font-size:14px;color:var(--fg2);margin:0 0 11px">Sentry keeps most personal data out by default, and Session Replay masks text and inputs. Two gaps survive that: Replay captures console messages by default, and request and response bodies are sent once <code>networkDetailAllowUrls</code> is set. An Angular error handler that logs a failed member save puts a child's name in a console line, and the console line goes to Sentry.</p>
+      <pre>Sentry.init({
+  sendDefaultPii: false,
+  integrations: [
+    Sentry.replayIntegration({
+      maskAllText: true,
+      maskAllInputs: true,
+      blockAllMedia: true,
+      networkDetailAllowUrls: [],   // no bodies, ever
+      beforeAddRecordingEvent(ev) {
+        // console lines are captured by default
+        return ev.data?.tag === 'performanceSpan' ? ev : null;
+      },
+    }),
+  ],
+  beforeSend(event) {
+    return scrubMemberFields(event);  // allowlist, see asset 08
+  },
+});</pre>
+      <p class="src">The scrubber is an allowlist of fields that may leave, not a blocklist of fields that may not. A blocklist fails open the first time someone adds a column.</p>
+    </div>
+    <div class="card">
+      <h3 class="ch">The paperwork, plainly <em>what I sign</em></h3>
+      <ul class="tick">
+        <li><b>A UK GDPR Article 28 processor agreement</b> with you, naming every sub-processor below and committing me to notify you before any of them changes.</li>
+        <li><b>Sub-processors.</b> Supabase, Cloudflare, Stripe, Resend, Google, Sentry, Better Stack, plus wherever Node runs. Region recorded for each.</li>
+        <li><b>Me, in the Netherlands.</b> UK to EU transfers run on the European Commission's adequacy decision for the UK, renewed on 19 December 2025 and now running to 27 December 2031. No extra transfer paperwork is needed for my end.</li>
+        <li><b>Confidentiality and IP.</b> Your brief says you own the code, the IP and every account. I will sign that as written. Nothing I write for you is reused anywhere.</li>
+        <li><b>Wavepower.</b> Swim England requires every affiliated club to adopt it, so club welfare officer roles and the consent records behind them are product requirements, not admin. Worth a conversation before the reporting features are scoped.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p-ans" role="tabpanel" aria-labelledby="t-ans" hidden>
+  <h2>Your four questions</h2>
+  <p class="lede">Answered in the order you asked them.</p>
+
+  <div class="card" style="margin-bottom:14px">
+    <p class="q"><b>1.</b> Describe one time you inherited and stabilised a codebase you did not write. What did you do in the first two weeks?</p>
+    <p style="font-size:14px;color:var(--fg2);margin:0 0 12px">The honest answer is that the first two weeks are the same every time, and nearly all of it is reading and measuring. The order below is what I would run here, and it is the same order I would describe on a call about any of them.</p>
+    <div class="grid g2">
+      <div>
+        <h3 class="ch">Week one <em>nothing changes</em></h3>
+        <ul class="tick">
+          <li><b>Read-only access first.</b> Repo, Supabase, Cloudflare, Sentry, Better Stack. I touch nothing while I read.</li>
+          <li><b>Independent backup and the restore drill.</b> Tab 3. Before any account moves.</li>
+          <li><b>Sentry triage.</b> Group by frequency, not by recency. The top five errors are usually one bug.</li>
+          <li><b>Read the migrations in order.</b> The schema history tells you what the team learned and when.</li>
+          <li><b>Build it locally from a clean clone</b> with only the README. Whatever is missing goes into the README.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="ch">Week two <em>one small change</em></h3>
+        <ul class="tick">
+          <li><b>Credential inventory.</b> Tab 2. Every key, who holds it, what rotating it costs.</li>
+          <li><b>RLS coverage sweep.</b> Every table, is RLS on, is there a policy, is there a test. Tab 4.</li>
+          <li><b>Dependency and LTS report.</b> Tab 5. Dates, not opinions.</li>
+          <li><b>Ship something tiny.</b> A copy fix, through the real release path, with a rollback rehearsed. That is your point 5, and I agree with it as week two rather than week one.</li>
+          <li><b>One page back to you.</b> What is solid, what is fragile, what I would not touch yet and why.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <p class="q"><b>2.</b> What is your honest position on out-of-hours incidents?</p>
+    <p style="font-size:14px;color:var(--fg2);margin:0 0 13px">I am one person, so I will not pretend to be a 24/7 rota. What I will do is tell you in advance exactly what gets me out of bed and what does not, and write it down so you can hold me to it. A swimming platform's peak is Saturday morning at a gala and the first week of January, not Tuesday afternoon, so the policy is built around that. Pick a severity.</p>
+    <div class="sev" id="sevpick"></div>
+    <div class="out" id="sevout" style="margin-top:13px"></div>
+    <p class="src" style="margin-top:11px"><b>Where the alerts come from.</b> Better Stack already monitors uptime. I would add a payments heartbeat, a Stripe webhook failure alert and a Supabase connection alarm, because a silent payment failure in January is worse than a loud outage in March. Out-of-hours work inside the policy is included in the monthly. Anything outside it is quoted first, like everything else.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <p class="q"><b>3.</b> How do you charge, and what does it include?</p>
+      <p style="font-size:14px;color:var(--fg2);margin:0 0 11px">Both, kept separate so you always know which one you are buying.</p>
+      <ul class="tick">
+        <li><b>Handover, fixed.</b> 45 hours across December. One number, one scope, tab 8.</li>
+        <li><b>Monthly retainer, 20 hours.</b> Hosting, monitoring, backups, security patching, dependency updates, bug fixes, small improvements and releases. Unused hours do not roll over, and I will tell you when a month is quiet rather than invent work to fill it.</li>
+        <li><b>Features, by the day.</b> Scoped, estimated in writing and approved before a branch exists. Your point 5, unchanged.</li>
+        <li><b>Not included.</b> New features, data migrations from other systems, design work, and anything a third party charges for. Hosting bills stay in your name on your card.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="q"><b>4.</b> Who would actually do the work, and what is their experience?</p>
+      <p style="font-size:14px;color:var(--fg2);margin:0 0 11px">Me. Jeff, a developer in the Netherlands, working UK hours. No agency behind me and nothing subcontracted, so the person on the weekly call is the person in the repository.</p>
+      <ul class="tick">
+        <li><b>What that buys you.</b> Context stays in one head, estimates come from the person doing the work, and there is no handoff tax on a small change.</li>
+        <li><b>What it costs you.</b> One person is one point of failure. That is why the runbooks are a deliverable and not a favour, and why every account stays in your name with me as a removable collaborator.</li>
+        <li><b>The test of that.</b> If you replaced me in March, how long until the next person ships? The handover is designed so the answer is days. Tab 8, gate C.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p-plan" role="tabpanel" aria-labelledby="t-plan" hidden>
+  <h2>December, then January</h2>
+  <p class="lede">45 hours across four December weeks, with three gates. The ordering constraint is the one in the email: Swim England's membership year runs 1 January to 31 December, renewal batches and payment are due by the end of February, and a club that misses it is suspended. So January and February are the two months where a login outage or a failed payment hurts most, and everything that can break either one happens in December.</p>
+  <div class="card">
+    <div class="rail">
+      <div><div class="wk">Week 1<br>Dec 1 to 4<br>12h</div><div>
+        <h3 class="ch">Read, back up, restore <em>nothing moves</em></h3>
+        <p style="font-size:13.5px;color:var(--fg2);margin:0">Read-only access to everything. Independent <code>pg_dump</code>, Storage mirror, Cloudflare zone export, all held off both platforms. Restore into a throwaway project and record the recovery time. Sentry triage, migration history read end to end, clean local build from the README.</p>
+        <p style="margin:9px 0 0"><span class="tag t-go">Gate A</span> <span style="font-size:13px;color:var(--fg2)">A restore you watched me do. Nothing has moved yet, so saying no here costs you nothing.</span></p>
+      </div></div>
+      <div><div class="wk">Week 2<br>Dec 7 to 11<br>12h</div><div>
+        <h3 class="ch">Accounts into your name <em>one at a time</em></h3>
+        <p style="font-size:13.5px;color:var(--fg2);margin:0">Repository, Supabase organisation across dev, UAT and production, Cloudflare zone, domain, Sentry, Better Stack, Stripe, Resend, Google. Each in the order on tab 1, each verified before the next starts. The domain goes first, because a registrant change can lock it for 60 days and that lock is the one thing here that cannot be rushed.</p>
+        <p style="margin:9px 0 0"><span class="tag t-go">Gate B</span> <span style="font-size:13px;color:var(--fg2)">Every account billing to you, owned by you, with me listed as a collaborator you can remove.</span></p>
+      </div></div>
+      <div><div class="wk">Week 3<br>Dec 14 to 18<br>11h</div><div>
+        <h3 class="ch">Credentials <em>the quiet fortnight</em></h3>
+        <p style="font-size:13.5px;color:var(--fg2);margin:0">Rotate everything that rolls with an overlap first, because those are free. Then the Supabase signing-keys migration and the move onto publishable and secret keys, scheduled for an evening when the pools are shut. Old secrets revoked only after the token lifetime has passed. Full credential list and the new owner recorded in your password manager, not mine.</p>
+      </div></div>
+      <div><div class="wk">Week 4<br>Dec 21 to 23<br>10h</div><div>
+        <h3 class="ch">Ship, test, write it down <em>your point 4</em></h3>
+        <p style="font-size:13.5px;color:var(--fg2);margin:0">A small change to production, through the real release path, with the rollback rehearsed first. Tenant isolation tests in CI. Release runbook, incident runbook, restore runbook and the monitoring map, all in the repository. Then the January backlog, priced.</p>
+        <p style="margin:9px 0 0"><span class="tag t-go">Gate C</span> <span style="font-size:13px;color:var(--fg2)">A release you watched, and runbooks good enough that someone else could do the next one.</span></p>
+      </div></div>
+      <div><div class="wk">January<br>onward<br>20h / mo</div><div>
+        <h3 class="ch">The standing month <em>renewal season</em></h3>
+        <p style="font-size:13.5px;color:var(--fg2);margin:0">Monthly priorities call with you, weekly check-in, a release cadence you can plan around, and the patching routine on tab 5. Features scoped and priced separately before any work starts. First candidates from your post: club reporting and exports, meet reports, further integrations. Meet reports are the interesting one, because UK meets run on HY-TEK Meet Manager and Sport Systems, so the real question is whether you import Lenex or the Hy-Tek neutral data format, and that choice decides what a club can actually get out of the platform.</p>
+      </div></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="stat"><b>45</b><span>handover hours</span></div><p style="font-size:13px;color:var(--fg2);margin:9px 0 0">Fixed. December only. The fee is in the email so this page never goes stale.</p></div>
+    <div class="card"><div class="stat"><b>20</b><span>hours a month</span></div><p style="font-size:13px;color:var(--fg2);margin:9px 0 0">Hosting, monitoring, patching, backups, fixes and releases. Reviewed with you each month.</p></div>
+    <div class="card"><div class="stat"><b>3</b><span>gates you control</span></div><p style="font-size:13px;color:var(--fg2);margin:9px 0 0">After each one you can stop, and you keep everything produced up to that point.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 class="ch">Sources <em>everything checkable on this page</em></h3>
+    <p class="src" style="margin-top:0">
+      <b>Supabase JWT signing keys</b> &mdash; legacy secret change: <i>Currently active users get immediately signed out</i>; signing keys: <i>No users get signed out</i>; wait at least 1 hour 15 minutes before revoking the legacy secret on a 1 hour token expiry; a forced rotation can cause weeks of downtime for mobile users.<br>
+      <b>Supabase API keys</b> &mdash; <i>Supabase is deprecating the anon and service_role keys by the end of 2026</i>; replacements are <code>sb_publishable_</code> and <code>sb_secret_</code>; creating the new keys does not revoke the legacy ones, and disabling them is a separate step.<br>
+      <b>Supabase backups</b> &mdash; daily backups on Pro, Team and Enterprise with 7, 14 and 30 day retention; PITR is a paid add-on and replaces daily backups; <i>Database backups do not include objects you store via the Storage API</i>; custom role passwords are not stored; physical backups cannot be downloaded directly.<br>
+      <b>Supabase project transfers</b> &mdash; started from the project's general settings by an owner of the source organisation; the target organisation is billed for usage after the transfer.<br>
+      <b>Angular</b> &mdash; angular.dev releases page: majors supported 24 months, 12 active and 12 LTS; v20 LTS ends 2026-11-28; v22 released 2026-06-03 and accepts Node <code>^22.22.3 || ^24.15.0 || ^26.0.0</code>.<br>
+      <b>ICANN transfer policy</b> &mdash; a material change to the registrant name, organisation or email triggers a 60 day inter-registrar transfer lock; registrars may offer an opt-out but are not required to; ICANN's own guidance is to transfer registrar first and change registrant second. A GNSO review recommending removal was approved by the ICANN Board in 2026 and implementation is still pending, so plan for the lock.<br>
+      <b>Cloudflare</b> &mdash; moving a zone between accounts means adding it to the new account; SSL/TLS certificates from the previous account are not transferred. Registrar domains move by a separate inter-account process which requires DNSSEC off and transfer-locks the registration for 30 days afterwards.<br>
+      <b>Sentry</b> &mdash; most PII is withheld unless <code>sendDefaultPii</code> is enabled; Session Replay masks text, images and inputs by default; Replay privacy is controlled only by the Replay integration, not by <code>sendDefaultPii</code>; console messages are captured by default; request and response bodies are sent once <code>networkDetailAllowUrls</code> is set.<br>
+      <b>Stripe Connect</b> &mdash; liability for a connected account's negative balance follows the account configuration: platforms are responsible for Express Dashboard accounts, while Standard accounts cover their own.<br>
+      <b>Swim England</b> &mdash; membership year runs 1 January to 31 December; renewal batches and payment are due to Membership Services by the end of February and clubs that miss it are suspended; Wavepower is the child safeguarding policy every affiliated club must adopt; a new membership and affiliation platform is being introduced on the Sport:80 system.<br>
+      <b>European Commission</b> &mdash; the UK adequacy decision was renewed on 19 December 2025 and runs to 27 December 2031.<br>
+      <b>Node.js</b> &mdash; Node 20 reached end of life on 30 April 2026.
+    </p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap ft">
+  <span>Built for an Upwork application, November 2026. Jeff, Netherlands, working UK hours.</span>
+  <span class="mono">no live data &middot; hours only &middot; sources on tab 08</span>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- tabs ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id){
+    tabs.forEach(function(t){
+      var sel=t.id===id;
+      t.setAttribute("aria-selected",sel?"true":"false");
+      document.getElementById(t.getAttribute("aria-controls")).hidden=!sel;
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  tabs.forEach(function(t){t.addEventListener("click",function(){show(t.id);});});
+
+  /* ---------- tab 01: transfer register ---------- */
+  var REG=[
+    {n:"Domain registration",m:"Registrar account or push",risk:"stop",
+     d:"Changing the registrant name, organisation or email triggers a 60 day lock against transferring to another registrar. ICANN's own advice is to run the inter-registrar transfer first and the registrant change second.",
+     act:"You open the account and the auth code moves. I do not hold registrar access at any point.",
+     trap:"Do this first or accept that the domain is pinned to the old registrar until February."},
+    {n:"Cloudflare zone",m:"Add to new account, repoint",risk:"hold",
+     d:"A zone is not transferred, it is recreated. Cloudflare assigns nameservers per zone, and SSL/TLS certificates from the old account do not come across.",
+     act:"Export the zone, build it in your account, verify every record including MX, then repoint the nameservers.",
+     trap:"Missing MX records are the classic outage. The site looks fine and club email silently bounces."},
+    {n:"Supabase production",m:"Project transfer",risk:"hold",
+     d:"Started from the project's general settings by an owner of the source organisation. The target organisation is billed for usage after the transfer.",
+     act:"You create the organisation on the right plan first. The original team starts the transfer, you accept it.",
+     trap:"Project transfers move a project between organisations only. They cannot change region, so if the region is wrong that is a migration, not a transfer."},
+    {n:"Supabase UAT and dev",m:"Project transfer",risk:"go",
+     d:"Same mechanism, no production risk. Worth doing first as a rehearsal of the production move.",
+     act:"Transfer dev on the Monday, UAT on the Tuesday, production once both are clean.",
+     trap:"None, which is exactly why they go first."},
+    {n:"Code repository",m:"Ownership transfer",risk:"go",
+     d:"Moves with its issues, branches and history. The thing that breaks is everything pointing at the old path.",
+     act:"Transfer to your organisation, then fix CI secrets, deploy hooks, webhooks and any package references.",
+     trap:"Redirects from the old path work until someone creates a repo with the old name. Update the references, do not rely on the redirect."},
+    {n:"Stripe account",m:"Ownership and team change",risk:"stop",
+     d:"This one holds the money and the club payouts, so it is the one to be slowest about. Connected account liability follows the account configuration, which is worth reading before anything changes.",
+     act:"You become the account owner. I get a restricted role with no payout permissions, which is all I need to debug a webhook.",
+     trap:"Rolling the webhook signing secret is safe and reversible. Changing the API version is not. Keep them separate."},
+    {n:"Stripe Connect webhooks",m:"Roll secret with overlap",risk:"go",
+     d:"Stripe supports an overlap window when you roll an endpoint secret, with both signatures sent during it.",
+     act:"Roll, deploy code that accepts both, verify live events, retire the old secret.",
+     trap:"None if the overlap is used. Everything if it is not."},
+    {n:"Resend",m:"New account, verify domain",risk:"hold",
+     d:"Sending domains are verified by DNS, so this depends on the Cloudflare move being finished and correct.",
+     act:"Create your account, add the domain, publish SPF, DKIM and DMARC in the new zone, send a test to a real club address.",
+     trap:"Sequence it after Cloudflare. Verifying against the old zone and then repointing nameservers breaks sending."},
+    {n:"Google Calendar integration",m:"New OAuth client",risk:"hold",
+     d:"The OAuth client belongs to a Google Cloud project. The project moves or a new client is issued, and either way the consent screen and scopes are re-reviewed.",
+     act:"New project in your organisation, new client, migrate refresh tokens or re-consent, whichever the integration supports.",
+     trap:"If clubs have to re-authorise, do it in December with a warning email, not in the first week of January."},
+    {n:"Sentry",m:"New organisation, same DSN rules",risk:"go",
+     d:"A clean break is easier than a transfer here, and it is a good moment to fix the scrubbing configuration.",
+     act:"New organisation, new project, new DSN in the release. Keep the old one read-only for 90 days for history.",
+     trap:"Do not re-use the old DSN. Keeping both running briefly is cheap and tells you the release actually went out."},
+    {n:"Better Stack",m:"New account",risk:"go",
+     d:"Monitors and on-call routing are configuration, so they are quick to rebuild and worth rebuilding deliberately.",
+     act:"Recreate the checks, add the payments heartbeat and the Stripe webhook failure alert, point escalation at both of us.",
+     trap:"Check a health route, not an authenticated page. An uptime check that logs in is an uptime check that stores a session."},
+    {n:"Password manager",m:"Shared vault, your account",risk:"go",
+     d:"The handover is only real when the credentials live somewhere you own and can revoke from.",
+     act:"Your vault, your billing. I get one shared folder. Everything rotated in week 3 lands here, not in a document.",
+     trap:"If anything is still in a spreadsheet or a chat thread at the end of December, the handover is not finished."}
+  ];
+  var regWrap=document.getElementById("regpick");
+  REG.forEach(function(r,i){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=(i+1<10?"0":"")+(i+1)+"  "+r.n;
+    b.style.textAlign="left"; b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.addEventListener("click",function(){
+      [].forEach.call(regWrap.children,function(c){c.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true"); regShow(i);
+    });
+    regWrap.appendChild(b);
+  });
+  function tagFor(risk){
+    if(risk==="go")  return '<span class="tag t-go">routine</span>';
+    if(risk==="hold")return '<span class="tag t-hold">sequenced</span>';
+    return '<span class="tag t-stop">slowest, do first</span>';
+  }
+  function regShow(i){
+    var r=REG[i];
+    document.getElementById("regout").innerHTML=
+      '<h4>'+r.n+'</h4><p style="margin:2px 0 0;font-size:13px;color:var(--fg3)" class="mono">'+r.m+'</p>'+
+      '<p style="margin:11px 0 0">'+tagFor(r.risk)+'</p>'+
+      '<div class="kv">'+
+        '<div><b class="k">What it is</b><span>'+r.d+'</span></div>'+
+        '<div><b class="k">How it moves</b><span>'+r.act+'</span></div>'+
+        '<div><b class="k">The trap</b><span>'+r.trap+'</span></div>'+
+      '</div>';
+    document.getElementById("regsrc").innerHTML="<b>Order.</b> Items marked slowest go in week 2 on the Monday. Sequenced items depend on something above them finishing first. Routine items can happen any day that week.";
+  }
+  regShow(0);
+
+  /* ---------- tab 02: credentials ---------- */
+  var KEYS=[
+    {n:"Supabase legacy JWT secret",cls:"user",
+     can:"No. Supabase no longer offers rotation of the legacy anon, service and JWT secrets.",
+     impact:"Every signed-in user is signed out immediately. Supabase's own wording. Mobile clients holding long refresh tokens are worse.",
+     plan:"Migrate to asymmetric signing keys instead. The existing secret is imported, a standby key is created alongside it, and rotation after that signs nobody out.",
+     when:"Week 3, a December evening. Not in January."},
+    {n:"Supabase anon key",cls:"win",
+     can:"Replaced, not rotated. It becomes a publishable key.",
+     impact:"Public by design, it sits in the Angular bundle. Swapping it means a front-end release.",
+     plan:"Create the publishable key, ship the front end pointing at it, verify, then disable the legacy key as a separate deliberate step.",
+     when:"Week 3, alongside the signing key migration."},
+    {n:"Supabase service_role key",cls:"win",
+     can:"Replaced by a secret key. Several named secret keys can exist, each rotated on its own.",
+     impact:"Server side only. Bypasses RLS entirely, so this is the single most dangerous string in the project.",
+     plan:"One named secret key per service, so a leak from the email worker does not force a rotation of the API.",
+     when:"Week 3, with the deploy."},
+    {n:"Stripe webhook signing secret",cls:"safe",
+     can:"Yes, with an overlap window. Both signatures are sent during it.",
+     impact:"None if the handler accepts both during the overlap.",
+     plan:"Roll, deploy a handler that checks old and new, watch live events succeed, retire the old secret.",
+     when:"Week 2, any day."},
+    {n:"Stripe API keys",cls:"win",
+     can:"Yes. Restricted keys are created and revoked freely.",
+     impact:"Instant cutover. The old key stops working the moment it is revoked, so config and code go out together.",
+     plan:"New restricted key scoped to what the platform actually calls. My own key is read-only with no payout rights.",
+     when:"Week 3, in a release window."},
+    {n:"Resend API key",cls:"win",
+     can:"Yes, create and revoke.",
+     impact:"Emails fail silently if the swap is half done. Booking confirmations are the ones clubs notice.",
+     plan:"New key in the new account, deploy, send a real test, then revoke the old one.",
+     when:"Week 3, after the domain verifies."},
+    {n:"Google OAuth client secret",cls:"win",
+     can:"Yes, but a new client means new consent.",
+     impact:"Calendar sync stops until clubs re-authorise, if the integration cannot migrate refresh tokens.",
+     plan:"Check whether tokens migrate before deciding. If they do not, warn clubs in December and re-consent then.",
+     when:"Week 2 to 3, with a warning email."},
+    {n:"Cloudflare API token",cls:"safe",
+     can:"Yes. Scoped tokens, created and revoked per use.",
+     impact:"None, unless a deploy script uses it. Then it is a deploy window.",
+     plan:"One token per purpose, least privilege, never the global API key.",
+     when:"Week 2."},
+    {n:"Sentry DSN",cls:"safe",
+     can:"Yes, a new project gives a new DSN.",
+     impact:"None. Worst case you lose error reporting until the next release.",
+     plan:"Run old and new briefly. Events arriving in the new project confirm the release shipped.",
+     when:"Week 2."},
+    {n:"Database role passwords",cls:"win",
+     can:"Yes, and they must be, because daily backups do not store them.",
+     impact:"Anything connecting directly with a custom role drops its connections.",
+     plan:"Rotate after the restore drill, record in your vault, note which service uses which role.",
+     when:"Week 3."},
+    {n:"CI and deploy secrets",cls:"safe",
+     can:"Yes, all of them.",
+     impact:"A failed build, which is the cheapest failure on this list.",
+     plan:"Rotate last, after everything they point at has already moved. Then run a deploy to prove it.",
+     when:"Week 3, final step."}
+  ];
+  var keyWrap=document.getElementById("keypick");
+  KEYS.forEach(function(k,i){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=k.n; b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.addEventListener("click",function(){
+      [].forEach.call(keyWrap.children,function(c){c.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true"); keyShow(i);
+    });
+    keyWrap.appendChild(b);
+  });
+  function keyShow(i){
+    var k=KEYS[i];
+    var t=k.cls==="safe"?'<span class="tag t-go">rolls with an overlap</span>'
+        :k.cls==="win"?'<span class="tag t-hold">needs a deploy window</span>'
+        :'<span class="tag t-stop">signs every user out</span>';
+    document.getElementById("keyout").innerHTML=
+      '<h4>'+k.n+'</h4><p style="margin:9px 0 0">'+t+'</p>'+
+      '<div class="kv">'+
+        '<div><b class="k">Rotatable</b><span>'+k.can+'</span></div>'+
+        '<div><b class="k">Who notices</b><span>'+k.impact+'</span></div>'+
+        '<div><b class="k">What I do</b><span>'+k.plan+'</span></div>'+
+        '<div><b class="k">When</b><span>'+k.when+'</span></div>'+
+      '</div>';
+    document.getElementById("keysrc").innerHTML= k.cls==="user"
+      ? "<b>This is the one in the email.</b> Supabase's signing keys documentation states that under the legacy system currently active users get immediately signed out, and that under signing keys no users get signed out. It also warns that a forced rotation can cause weeks of downtime for mobile app users, and advises waiting at least an hour and a quarter past the token expiry before revoking the old secret."
+      : "<b>Rule of thumb.</b> Anything with an overlap window is free and goes early. Anything instantaneous gets a window. Anything that touches sessions waits for a December evening.";
+  }
+  keyShow(0);
+  document.getElementById("k-safe").textContent=KEYS.filter(function(k){return k.cls==="safe";}).length;
+  document.getElementById("k-win").textContent =KEYS.filter(function(k){return k.cls==="win";}).length;
+  document.getElementById("k-user").textContent=KEYS.filter(function(k){return k.cls==="user";}).length;
+
+  /* ---------- tab 04: RLS matrix ---------- */
+  var TABLES=["members","guardians","squad_sessions","payments","club_settings","audit_log"];
+  var ROLES=[
+    {id:"anon",n:"anon / publishable key",
+     note:"A logged-out visitor, or anyone who copies the key out of your JavaScript bundle. It is meant to be public, so every one of these cells has to be a deliberate decision.",
+     cells:["0 rows","0 rows","0 rows","denied","0 rows","denied"]},
+    {id:"tiv",n:"coach, Tiverton",
+     note:"An authenticated user whose JWT carries a club claim. This is the column that proves the policies work, and the only one most suites bother to test.",
+     cells:["rows","rows","rows","0 rows","rows","0 rows"]},
+    {id:"brom",n:"coach, Tiverton reading Bromley",
+     note:"The same session, asking for another club by id. Everything here must be zero rows or denied. One cell reading rows is the whole platform's worst day.",
+     cells:["0 rows","0 rows","0 rows","0 rows","0 rows","0 rows"]},
+    {id:"treas",n:"treasurer, Tiverton",
+     note:"Same club, different role claim. Payments open up, medical and consent fields on members should not. Role separation inside a club is the part that usually has no policy at all.",
+     cells:["rows","rows","0 rows","rows","0 rows","0 rows"]},
+    {id:"svc",n:"service_role / secret key",
+     note:"Bypasses RLS completely. Shown for honesty, not for comfort. Any test that runs as this role, and any query typed into the Supabase SQL editor, tells you nothing at all about your policies.",
+     cells:["rows","rows","rows","rows","rows","rows"]}
+  ];
+  var rolePick=document.getElementById("rolepick");
+  ROLES.forEach(function(r,i){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=r.n; b.setAttribute("aria-pressed",i===1?"true":"false");
+    b.addEventListener("click",function(){
+      [].forEach.call(rolePick.children,function(c){c.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true"); roleShow(i);
+    });
+    rolePick.appendChild(b);
+  });
+  function cellClass(v,roleId){
+    if(roleId==="svc") return "cell-warn";
+    if(v==="rows") return "cell-ok";
+    return v==="denied"?"cell-warn":"cell-no";
+  }
+  function roleShow(idx){
+    var r=ROLES[idx];
+    document.getElementById("roleout").innerHTML='<h4>'+r.n+'</h4><p style="margin:6px 0 0;font-size:13.5px;color:var(--fg2)">'+r.note+'</p>';
+    var head="<thead><tr><th></th>";
+    TABLES.forEach(function(t){head+='<th class="mono" style="font-size:10px">'+t+"</th>";});
+    head+="</tr></thead>";
+    var body="<tbody>";
+    ROLES.forEach(function(rr){
+      var on=rr.id===r.id;
+      body+='<tr><th style="text-align:left;font-size:10px;'+(on?"color:var(--fg)":"")+'">'+rr.n+"</th>";
+      rr.cells.forEach(function(c){
+        body+='<td class="'+cellClass(c,rr.id)+'" style="opacity:'+(on?"1":".32")+'">'+c+"</td>";
+      });
+      body+="</tr>";
+    });
+    body+="</tbody>";
+    document.getElementById("rlsmat").innerHTML=head+body;
+  }
+  roleShow(1);
+
+  /* ---------- tab 07: severity ---------- */
+  var SEV=[
+    {n:1,t:"Payments or logins are down",d:"Stripe webhooks failing, checkout erroring, nobody can sign in",
+     resp:"90 minutes, 07:00 to 23:00 UK, seven days a week",
+     act:"I acknowledge in Better Stack, open an incident thread, and tell you what I know within fifteen minutes of starting even if the answer is that I do not know yet.",
+     night:"Outside those hours it waits for 07:00, with one exception: a suspected data exposure. That I take at any hour.",
+     ex:"A Saturday gala morning with entries closing. This is the scenario the policy exists for."},
+    {n:2,t:"Suspected exposure of members' data",d:"A policy gap, a leaked key, anything suggesting one club can see another",
+     resp:"Immediately, any hour, any day",
+     act:"Contain first, which usually means revoking a key or disabling a route. Then evidence, then you, then the 72 hour clock under UK GDPR if it turns out to be a reportable breach.",
+     night:"Yes. This is the only category I wake up for.",
+     ex:"Children's data raises the stakes and shortens the patience of everyone involved. There is no version of this that waits until Monday."},
+    {n:3,t:"A feature is broken, the platform is up",d:"Calendar sync stalled, an email template failing, a report timing out",
+     resp:"Next working day, fixed or scheduled within two",
+     act:"Logged, triaged, and in the next release. You hear about it before a club does, which is most of the value.",
+     night:"No.",
+     ex:"Annoying on a Friday evening. Not worth your money at Friday evening rates."},
+    {n:4,t:"Something looks wrong in a report",d:"A number a club disagrees with, a layout issue, a question",
+     resp:"Monthly priorities call",
+     act:"Goes on the list we review together. If it turns out to be a payments discrepancy it gets reclassified upward on the spot.",
+     night:"No.",
+     ex:"Most inbound lands here, and treating it as urgent is how a retainer quietly turns into a bad deal for both of us."}
+  ];
+  var sevWrap=document.getElementById("sevpick");
+  SEV.forEach(function(s,i){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.innerHTML='<span class="n">S'+s.n+'</span><span><span class="ttl">'+s.t+'</span><br><span class="dsc">'+s.d+'</span></span>';
+    b.addEventListener("click",function(){
+      [].forEach.call(sevWrap.children,function(c){c.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true"); sevShow(i);
+    });
+    sevWrap.appendChild(b);
+  });
+  function sevShow(i){
+    var s=SEV[i];
+    document.getElementById("sevout").innerHTML=
+      '<h4>S'+s.n+' &middot; '+s.t+'</h4>'+
+      '<div class="kv">'+
+        '<div><b class="k">Response</b><span>'+s.resp+'</span></div>'+
+        '<div><b class="k">What I do</b><span>'+s.act+'</span></div>'+
+        '<div><b class="k">Out of hours</b><span>'+s.night+'</span></div>'+
+        '<div><b class="k">In practice</b><span>'+s.ex+'</span></div>'+
+      '</div>';
+  }
+  sevShow(0);
+})();
+</script>
+
+</body>
+</html>
